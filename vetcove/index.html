@@ -36,8 +36,8 @@ button{font:inherit;color:inherit}
 .hero{padding-top:1.5rem}
 .top{display:flex;flex-direction:column;gap:.05rem}
 .nm{font:400 .92rem/1.35 var(--sans);color:var(--ink2)}
-h1{margin-top:2.2rem;font-family:var(--serif);font-optical-sizing:auto;font-weight:600;font-size:clamp(3.9rem,21.5vw,7.2rem);line-height:.9;letter-spacing:-.035em;text-wrap:balance}
-.lid{margin-top:1.5rem}
+h1.hl{margin-top:1.7rem;font-family:var(--serif);font-optical-sizing:auto;font-weight:600;font-size:clamp(2.7rem,11.4vw,3.3rem);line-height:.94;letter-spacing:-.035em;text-wrap:balance;color:var(--ink)}
+.lid{margin-top:1.05rem}
 .ln{font-size:1.32rem;line-height:1.3;max-width:21ch;color:var(--ink)}
 .ct{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.2rem 1.3rem}
 .ct a{font:400 1rem/1.3 var(--sans);color:var(--ac);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:rgba(0,75,142,.5)}
@@ -48,11 +48,11 @@ h1{margin-top:2.2rem;font-family:var(--serif);font-optical-sizing:auto;font-weig
   .lab{font-size:1.9rem}
   .hero{display:grid;grid-template-columns:var(--label) var(--content);column-gap:var(--gutter);padding-top:2.4rem}
   .top{grid-column:1}
-  h1{grid-column:1/-1;margin-top:3.2rem;font-size:clamp(6.6rem,13.1vw,12rem);line-height:.86;text-wrap:nowrap;letter-spacing:-.04em}
-  .lid{grid-column:1;grid-row:3;margin-top:2.6rem}
+  h1.hl{grid-column:1/-1;margin-top:2.5rem;font-size:clamp(3.9rem,5.5vw,5rem);line-height:.92;letter-spacing:-.04em;text-wrap:balance;max-width:none}
+  .lid{grid-column:1;grid-row:3;margin-top:1.55rem}
   .ln{font-size:1.45rem;max-width:none;line-height:1.28;text-wrap:pretty}
   .ct a{font-size:1.02rem}
-  .bl{grid-column:2;grid-row:3;margin-top:2.6rem;font-size:1.45rem;line-height:1.45}
+  .bl{grid-column:2;grid-row:3;margin-top:1.7rem;font-size:1.45rem;line-height:1.45}
 }
 
 /* ---------- sunday nights: section label + document ---------- */
@@ -246,14 +246,27 @@ ol.steps li::before{
 .why{font-size:1.02rem;line-height:1.45;color:var(--ink);margin-top:.6rem;max-width:34ch}
 .lk{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:var(--mark)}
 .dn{font-family:var(--sans);font-size:.75rem;color:var(--mu);margin-top:.9rem}
+
+h1.hl .l1, h1.hl .l2{display:inline}
+@media(min-width:861px){
+  h1.hl{font-size:4.15rem}
+  h1.hl .l1, h1.hl .l2{display:block}
+}
+@media(max-width:860px){
+  h1.hl{font-size:clamp(2.7rem,11.2vw,3.25rem)}
+}
+br.mob{display:none}
+br.desk{display:none}
+@media(min-width:861px){br.desk{display:inline}}
+@media(max-width:520px){br.mob{display:inline}}
+
 </style>
 </head>
 <body>
 <header class="hero in">
  <div class="top"><span class="nm">naffy quehen castaneda</span><span class="nm">miami / cartagena</span></div>
- <h1>ops that scale</h1>
+ <h1 class="hl"><span class="l1">12 yrs of ops<br class="mob"> for remote,<br class="mob"> lean teams,</span> <span class="l2"><br class="mob">right next to<br class="mob"> the founder.</span></h1>
  <div class="lid">
-  <p class="ln">12 yrs of ops for remote, lean teams, right next to the founder.</p>
   <div class="ct"><a href="mailto:naffy.castaneda@gmail.com">email</a><a href="https://www.linkedin.com/in/naffy-andrea-castaneda" target="_blank" rel="noopener">linkedin</a><a href="https://t.me/naffyandrea" target="_blank" rel="noopener">telegram</a></div>
  </div>
  <p class="bl">i run the day to day: the follow-ups, the deadlines, and making sure nobody’s working in the dark. that’s meant okr cycles, partner onboarding, rolling out new tools + automations and making them stick, recruitment, strategic projects, on teams where the job is whatever needs doing.</p>
