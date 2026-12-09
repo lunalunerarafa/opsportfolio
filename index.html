@@ -179,13 +179,13 @@ function build(){
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);
   const total=Math.min(230,Math.round(cells.length*2.6)),first=Math.round(total*.16),order=cells.map(c=>[rnd(),c]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  tally(calm?total:first);
+  tally(first);
   const pop=(it,k=1.45)=>{it.el.style.visibility='';noise.appendChild(it.el);it.el.style.transition='none';it.s*=k;put(it);it.el.offsetWidth;it.el.style.transition='transform .22s cubic-bezier(.2,1.9,.4,1)';it.s/=k;put(it)};
   items=[...Array(total).keys()].map(i=>{
     const [w,html]=W_[(i*7+Math.floor(i/W_.length))%W_.length],[c,r]=order[i%order.length],el=document.createElement('div');
     el.className='w'+(!calm&&i%9===4?' buzz':'');el.style.width=w+'px';el.innerHTML=html;noise.appendChild(el);
     const it={el,w,x:(c+rnd())/cols*W,y:(r+rnd())/rows*H,r:(rnd()-.5)*14,s:(W<700?.74:.86)+rnd()*(i%13===0?.7:.36)};put(it);
-    if(!calm&&i>=first){el.style.visibility='hidden';later(()=>{pop(it);tally(todos+1)},250+3400*Math.sqrt((i-first)/(total-first)))}
+    if(i>=first){el.style.visibility='hidden';later(()=>{pop(it);tally(todos+1)},250+3400*Math.sqrt((i-first)/(total-first)))}
     return it});
   if(!calm)later(function again(){const it=items[Math.floor(Math.random()*items.length)];it.x=Math.random()*W;it.y=Math.random()*H;pop(it);tally(todos+1);later(again,170)},3900);
   let n=0;label(0);label(1);loop=setInterval(()=>label(++n+1),1300);
