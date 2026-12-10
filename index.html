@@ -135,8 +135,8 @@ h1 span{display:inline-block;margin-right:.18em;transition:opacity .4s,transform
 .gold{--c:var(--gold);color:#161616}
 #how{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;pointer-events:none;display:flex;align-items:center;gap:14px;white-space:nowrap;border:2px solid #fff;border-radius:99px;background:var(--ink);color:#fff;padding:17px 26px 17px 22px;font:500 clamp(17px,5.1vw,20px) var(--sans);letter-spacing:-.01em;box-shadow:0 8px 30px rgba(0,0,0,.45);animation:rise .35s .2s backwards}
 #how[hidden],.tag[hidden],#shade[hidden],#count[hidden]{display:none}
-#count{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:20;pointer-events:none;white-space:nowrap;background:#ff3b30;color:#fff;border:3px solid #fff;border-radius:99px;padding:12px 28px;font:500 clamp(24px,6.5vw,34px) var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-#count b{font-weight:600}
+#count{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:20;pointer-events:none;white-space:nowrap;display:flex;align-items:baseline;gap:.32em;background:#ff3b30;color:#fff;border:4px solid #fff;border-radius:99px;padding:10px 28px 12px;font:500 clamp(18px,5vw,24px)/1 var(--sans);letter-spacing:-.01em;box-shadow:0 10px 34px rgba(0,0,0,.42)}
+#count b{font:600 clamp(40px,11vw,56px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #shade{position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:18;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.45) 45%,rgba(0,0,0,.8))}
 #how i{flex:none;width:16px;height:16px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
@@ -147,7 +147,7 @@ h1 span{display:inline-block;margin-right:.18em;transition:opacity .4s,transform
 <div id="noise" aria-hidden="true"></div>
 <div class="tag" id="t1" aria-hidden="true"><span></span><i></i></div>
 <div class="tag gold" id="t2" aria-hidden="true"><span></span><i></i></div>
-<div id="count" aria-hidden="true"><b id="live">0</b> to-dos</div>
+<div id="count" aria-hidden="true"><b id="live">0</b><span>waiting on you</span></div>
 <div id="shade" aria-hidden="true"></div>
 <button id="how"><i aria-hidden="true"></i>swipe to clear the noise</button>
 
@@ -170,7 +170,8 @@ const LABELS=['mon 09:02 · quick sync','mon 09:03 · 47 unread','mon 09:07 · w
 let items=[],cleared=false,from=null,timers=[],loop,seed=11;
 const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
-let todos=0;const tally=n=>$('live').textContent=todos=n;
+let todos=0;const POP=[{transform:'translate(-50%,-50%) scale(1.16)'},{transform:'translate(-50%,-50%) scale(1)'}];
+const tally=n=>{$('live').textContent=todos=n;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('count').animate(POP,{duration:200,easing:'cubic-bezier(.2,1.9,.4,1)'})};
 const put=it=>it.el.style.transform=`translate(${it.x}px,${it.y}px) translate(-50%,-50%) rotate(${it.r}deg) scale(${it.s})`;
 const TINTS=[['#a622d6','#fff'],['#e3b23c','#161616'],['#2fbf5b','#161616'],['#2450ee','#fff'],['#ff7a1a','#161616'],['#ff6f9c','#161616']];
 function label(n){const t=tags[n%2],tint=TINTS[n%TINTS.length];t.style.setProperty('--c',tint[0]);t.style.color=tint[1];const it=items[Math.floor(rnd()*items.length*.6)];t.querySelector('span').textContent=LABELS[n%LABELS.length];
