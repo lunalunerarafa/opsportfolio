@@ -87,6 +87,7 @@ h1 span{display:inline-block;margin-right:.18em;transition:opacity .5s,transform
 <section class="how" id="calls"><div class="wrap">
   <h2>my calls · a few go-tos</h2>
   <p><s>open a search.</s> <b>promote whoever's already doing the job.</b></p>
+  <p><s>build something polished.</s> <b>build what works now. rebuild when it stops fitting.</b></p>
   <p><s>status meetings.</s> <b>automate the updates. meet to decide.</b></p>
   <p><s>one thing at a time.</s> <b>start the slow sign-offs on day one. clear the quick ones meanwhile.</b></p>
   <p><s>stick with the plan.</s> <b>change it when the plan is the problem.</b></p>
@@ -190,6 +191,7 @@ function build(){
     return it});
   if(!calm)later(function again(){const it=items[Math.floor(Math.random()*items.length)];it.x=Math.random()*W;it.y=Math.random()*H;pop(it);tally(todos+1);later(again,170)},3900);
   let n=0;label(0);label(1);loop=setInterval(()=>label(++n+1),1300);
+  later(()=>clear(),7000);
 }
 function clear(x=innerWidth/2,y=innerHeight/2,dx=1,dy=-.2){
   if(cleared)return;cleared=true;timers.forEach(clearTimeout);timers=[];clearInterval(loop);how.hidden=true;$('shade').hidden=true;$('count').hidden=true;tags.forEach(t=>t.hidden=true);$('n').textContent=todos;
